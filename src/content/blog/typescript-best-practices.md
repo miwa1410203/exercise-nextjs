@@ -1,10 +1,10 @@
 ---
-title: 'TypeScript実践ガイド：型安全なコードを書くためのベストプラクティス'
-date: '2024-03-18'
-author: '佐藤花子'
-tags: ['TypeScript', 'JavaScript', 'プログラミング', 'ベストプラクティス']
-excerpt: 'TypeScriptを使った開発で実践すべき型定義のテクニックとベストプラクティスを詳しく解説します。'
-coverImage: '/images/typescript-cover.jpg'
+title: "TypeScript実践ガイド：型安全なコードを書くためのベストプラクティス"
+date: "2024-03-18"
+author: "三輪恭裕"
+tags: ["TypeScript", "JavaScript", "プログラミング", "ベストプラクティス"]
+excerpt: "TypeScriptを使った開発で実践すべき型定義のテクニックとベストプラクティスを詳しく解説します。"
+coverImage: "/images/typescript-cover.jpg"
 published: true
 ---
 
@@ -17,7 +17,7 @@ TypeScript は、JavaScript に静的型付けを追加した言語として、�
 ### プリミティブ型
 
 ```typescript
-let name: string = 'John';
+let name: string = "John";
 let age: number = 30;
 let isActive: boolean = true;
 let data: null = null;
@@ -37,8 +37,8 @@ interface User {
 
 const user: User = {
   id: 1,
-  name: 'Alice',
-  email: 'alice@example.com',
+  name: "Alice",
+  email: "alice@example.com",
   createdAt: new Date(),
 };
 ```
@@ -71,7 +71,7 @@ const userStore = new DataStore<User>();
 
 ```typescript
 // ユニオン型
-type Status = 'pending' | 'approved' | 'rejected';
+type Status = "pending" | "approved" | "rejected";
 type ID = string | number;
 
 // 交差型
@@ -85,7 +85,7 @@ type Employee = User & {
 
 ```typescript
 function isString(value: unknown): value is string {
-  return typeof value === 'string';
+  return typeof value === "string";
 }
 
 function processValue(value: string | number) {
@@ -128,12 +128,12 @@ type NumberArray = ArrayElement<number[]>; // number
 ### 3. Template Literal Types
 
 ```typescript
-type EventName = 'click' | 'focus' | 'blur';
+type EventName = "click" | "focus" | "blur";
 type EventHandler = `on${Capitalize<EventName>}`;
 // "onClick" | "onFocus" | "onBlur"
 
 type ResponsiveProperty<T extends string> = T | `${T}Sm` | `${T}Md` | `${T}Lg`;
-type Padding = ResponsiveProperty<'padding'>;
+type Padding = ResponsiveProperty<"padding">;
 // "padding" | "paddingSm" | "paddingMd" | "paddingLg"
 ```
 
@@ -158,11 +158,11 @@ function process<T extends { someMethod: () => void }>(data: T) {
 ```typescript
 // ❌ 冗長な型注釈
 const numbers: number[] = [1, 2, 3];
-const name: string = 'John';
+const name: string = "John";
 
 // ✅ 型推論に任せる
 const numbers = [1, 2, 3];
-const name = 'John';
+const name = "John";
 ```
 
 ### 3. Utility Types を活用
@@ -179,10 +179,10 @@ interface Todo {
 type PartialTodo = Partial<Todo>;
 
 // Pick: 特定のプロパティのみ選択
-type TodoPreview = Pick<Todo, 'title' | 'completed'>;
+type TodoPreview = Pick<Todo, "title" | "completed">;
 
 // Omit: 特定のプロパティを除外
-type TodoInfo = Omit<Todo, 'createdAt'>;
+type TodoInfo = Omit<Todo, "createdAt">;
 ```
 
 ## エラーハンドリング
@@ -190,7 +190,9 @@ type TodoInfo = Omit<Todo, 'createdAt'>;
 ### Result 型パターン
 
 ```typescript
-type Result<T, E = Error> = { success: true; data: T } | { success: false; error: E };
+type Result<T, E = Error> =
+  | { success: true; data: T }
+  | { success: false; error: E };
 
 async function fetchUser(id: number): Promise<Result<User>> {
   try {

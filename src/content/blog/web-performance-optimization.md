@@ -1,10 +1,10 @@
 ---
-title: 'Webパフォーマンス最適化の完全ガイド：Core Web Vitalsを改善する方法'
-date: '2024-03-12'
-author: '田中健二'
-tags: ['パフォーマンス', 'Web開発', 'Core Web Vitals', '最適化']
-excerpt: 'Webサイトのパフォーマンスを劇的に改善し、Core Web Vitalsのスコアを向上させるための実践的なテクニックを紹介します。'
-coverImage: '/images/performance.jpg'
+title: "Webパフォーマンス最適化の完全ガイド：Core Web Vitalsを改善する方法"
+date: "2024-03-12"
+author: "三輪恭裕"
+tags: ["パフォーマンス", "Web開発", "Core Web Vitals", "最適化"]
+excerpt: "Webサイトのパフォーマンスを劇的に改善し、Core Web Vitalsのスコアを向上させるための実践的なテクニックを紹介します。"
+coverImage: "/images/performance.jpg"
 published: true
 ---
 
@@ -30,7 +30,7 @@ npx lighthouse https://example.com --output html --output-path ./report.html
 ### 2. Web Vitals ライブラリ
 
 ```javascript
-import { getCLS, getFID, getLCP } from 'web-vitals';
+import { getCLS, getFID, getLCP } from "web-vitals";
 
 getCLS(console.log);
 getFID(console.log);
@@ -52,18 +52,18 @@ getLCP(console.log);
 ### 2. Next.js Image コンポーネント
 
 ```tsx
-import Image from 'next/image';
+import Image from "next/image";
 
 export function OptimizedImage() {
   return (
     <Image
-      src='/hero.jpg'
-      alt='Hero image'
+      src="/hero.jpg"
+      alt="Hero image"
       width={1200}
       height={600}
       priority // LCPに影響する画像の場合
-      placeholder='blur'
-      blurDataURL='data:image/jpeg;base64,...'
+      placeholder="blur"
+      blurDataURL="data:image/jpeg;base64,..."
     />
   );
 }
@@ -73,13 +73,13 @@ export function OptimizedImage() {
 
 ```tsx
 <Image
-  src='/photo.jpg'
-  alt='Photo'
-  sizes='(max-width: 768px) 100vw,
+  src="/photo.jpg"
+  alt="Photo"
+  sizes="(max-width: 768px) 100vw,
          (max-width: 1200px) 50vw,
-         33vw'
+         33vw"
   fill
-  style={{ objectFit: 'cover' }}
+  style={{ objectFit: "cover" }}
 />
 ```
 
@@ -89,7 +89,7 @@ export function OptimizedImage() {
 
 ```tsx
 // 動的インポート
-const HeavyComponent = dynamic(() => import('./HeavyComponent'), {
+const HeavyComponent = dynamic(() => import("./HeavyComponent"), {
   loading: () => <Skeleton />,
   ssr: false,
 });
@@ -97,12 +97,12 @@ const HeavyComponent = dynamic(() => import('./HeavyComponent'), {
 // ルートベースの分割
 const routes = [
   {
-    path: '/dashboard',
-    component: lazy(() => import('./pages/Dashboard')),
+    path: "/dashboard",
+    component: lazy(() => import("./pages/Dashboard")),
   },
   {
-    path: '/analytics',
-    component: lazy(() => import('./pages/Analytics')),
+    path: "/analytics",
+    component: lazy(() => import("./pages/Analytics")),
   },
 ];
 ```
@@ -111,11 +111,11 @@ const routes = [
 
 ```javascript
 // ❌ 全体をインポート
-import _ from 'lodash';
+import _ from "lodash";
 const result = _.debounce(fn, 300);
 
 // ✅ 必要な関数のみインポート
-import debounce from 'lodash/debounce';
+import debounce from "lodash/debounce";
 const result = debounce(fn, 300);
 ```
 
@@ -131,8 +131,8 @@ const result = debounce(fn, 300);
 
 ```javascript
 // next.config.js
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
+const withBundleAnalyzer = require("@next/bundle-analyzer")({
+  enabled: process.env.ANALYZE === "true",
 });
 
 module.exports = withBundleAnalyzer({
@@ -172,7 +172,7 @@ export default function Document() {
 
 ```tsx
 // styled-components の設定
-import { ServerStyleSheet } from 'styled-components';
+import { ServerStyleSheet } from "styled-components";
 
 export async function getInitialProps(ctx) {
   const sheet = new ServerStyleSheet();
@@ -213,7 +213,13 @@ export async function getInitialProps(ctx) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
 <!-- プリロード -->
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link
+  rel="preload"
+  href="/fonts/inter.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <!-- プリフェッチ -->
 <link rel="prefetch" href="/next-page.js" />
@@ -223,7 +229,7 @@ export async function getInitialProps(ctx) {
 
 ```javascript
 // Service Worker でのキャッシュ
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((response) => {
       // キャッシュがあれば返す
@@ -234,7 +240,7 @@ self.addEventListener('fetch', (event) => {
       // なければネットワークから取得
       return fetch(event.request).then((response) => {
         // レスポンスをキャッシュに保存
-        return caches.open('v1').then((cache) => {
+        return caches.open("v1").then((cache) => {
           cache.put(event.request, response.clone());
           return response;
         });
@@ -250,11 +256,12 @@ self.addEventListener('fetch', (event) => {
 // next.config.js
 module.exports = {
   images: {
-    domains: ['cdn.example.com'],
-    loader: 'cloudinary',
-    path: 'https://res.cloudinary.com/myaccount/',
+    domains: ["cdn.example.com"],
+    loader: "cloudinary",
+    path: "https://res.cloudinary.com/myaccount/",
   },
-  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://cdn.example.com' : '',
+  assetPrefix:
+    process.env.NODE_ENV === "production" ? "https://cdn.example.com" : "",
 };
 ```
 
@@ -293,7 +300,7 @@ export async function getStaticProps() {
 
 ```tsx
 // app/page.tsx (App Router)
-import { Suspense } from 'react';
+import { Suspense } from "react";
 
 async function SlowComponent() {
   const data = await slowDataFetch();
@@ -344,11 +351,11 @@ export function reportWebVitals(metric) {
 
   // Analyticsサービスに送信
   if (navigator.sendBeacon) {
-    navigator.sendBeacon('/analytics', body);
+    navigator.sendBeacon("/analytics", body);
   } else {
-    fetch('/analytics', {
+    fetch("/analytics", {
       body,
-      method: 'POST',
+      method: "POST",
       keepalive: true,
     });
   }

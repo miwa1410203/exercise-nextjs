@@ -1,10 +1,10 @@
 ---
-title: 'Vercelデプロイ完全ガイド：Next.jsアプリを本番環境へ'
-date: '2024-03-10'
-author: '高橋美咲'
-tags: ['Vercel', 'デプロイメント', 'Next.js', 'CI/CD']
-excerpt: 'Next.jsアプリケーションをVercelにデプロイし、本番環境で運用するための完全ガイド。環境変数、ドメイン設定、最適化まで詳しく解説。'
-coverImage: '/images/vercel-deploy.jpg'
+title: "Vercelデプロイ完全ガイド：Next.jsアプリを本番環境へ"
+date: "2024-03-10"
+author: "三輪恭裕"
+tags: ["Vercel", "デプロイメント", "Next.js", "CI/CD"]
+excerpt: "Next.jsアプリケーションをVercelにデプロイし、本番環境で運用するための完全ガイド。環境変数、ドメイン設定、最適化まで詳しく解説。"
+coverImage: "/images/vercel-deploy.jpg"
 published: true
 ---
 
@@ -29,8 +29,8 @@ module.exports = {
   reactStrictMode: true,
   swcMinify: true,
   images: {
-    domains: ['images.example.com'],
-    formats: ['image/avif', 'image/webp'],
+    domains: ["images.example.com"],
+    formats: ["image/avif", "image/webp"],
   },
   experimental: {
     optimizeCss: true,
@@ -140,14 +140,14 @@ declare global {
       DATABASE_URL: string;
       NEXT_PUBLIC_API_URL: string;
       SECRET_KEY: string;
-      NODE_ENV: 'development' | 'production' | 'test';
+      NODE_ENV: "development" | "production" | "test";
     }
   }
 }
 
 // 環境変数のバリデーション
 function validateEnv() {
-  const required = ['DATABASE_URL', 'SECRET_KEY'];
+  const required = ["DATABASE_URL", "SECRET_KEY"];
 
   for (const key of required) {
     if (!process.env[key]) {
@@ -165,7 +165,7 @@ validateEnv();
 // lib/config.ts
 const config = {
   development: {
-    apiUrl: 'http://localhost:3001',
+    apiUrl: "http://localhost:3001",
     enableDebug: true,
     cacheTime: 0,
   },
@@ -176,7 +176,7 @@ const config = {
   },
 };
 
-export default config[process.env.NODE_ENV || 'development'];
+export default config[process.env.NODE_ENV || "development"];
 ```
 
 ## カスタムドメインの設定
@@ -212,19 +212,19 @@ module.exports = {
   async redirects() {
     return [
       {
-        source: '/old-blog/:slug',
-        destination: '/blog/:slug',
+        source: "/old-blog/:slug",
+        destination: "/blog/:slug",
         permanent: true,
       },
       {
-        source: '/(.*)',
+        source: "/(.*)",
         has: [
           {
-            type: 'host',
-            value: 'www.example.com',
+            type: "host",
+            value: "www.example.com",
           },
         ],
-        destination: 'https://example.com/:path*',
+        destination: "https://example.com/:path*",
         permanent: true,
       },
     ];
@@ -238,8 +238,8 @@ module.exports = {
 
 ```tsx
 // app/layout.tsx
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export default function RootLayout({ children }) {
   return (
@@ -258,7 +258,7 @@ export default function RootLayout({ children }) {
 
 ```typescript
 // lib/monitoring.ts
-import * as Sentry from '@sentry/nextjs';
+import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -266,14 +266,14 @@ Sentry.init({
   tracesSampleRate: 1.0,
   beforeSend(event) {
     if (event.exception) {
-      console.error('Error captured:', event.exception);
+      console.error("Error captured:", event.exception);
     }
     return event;
   },
 });
 
 export function captureError(error: Error, context?: Record<string, any>) {
-  console.error('Application error:', error);
+  console.error("Application error:", error);
   Sentry.captureException(error, {
     extra: context,
   });
@@ -321,23 +321,23 @@ jobs:
 
 ```typescript
 // app/api/geo/route.ts
-import { NextRequest } from 'next/server';
-import { geolocation } from '@vercel/edge';
+import { NextRequest } from "next/server";
+import { geolocation } from "@vercel/edge";
 
-export const runtime = 'edge';
+export const runtime = "edge";
 
 export async function GET(request: NextRequest) {
   const { country, city } = geolocation(request);
 
   return new Response(
     JSON.stringify({
-      country: country || 'unknown',
-      city: city || 'unknown',
+      country: country || "unknown",
+      city: city || "unknown",
     }),
     {
       headers: {
-        'content-type': 'application/json',
-        'cache-control': 'public, s-maxage=3600',
+        "content-type": "application/json",
+        "cache-control": "public, s-maxage=3600",
       },
     }
   );
@@ -367,7 +367,7 @@ export default async function BlogPost({ params }) {
 
 ```typescript
 // Vercel Image Optimization API
-import Image from 'next/image';
+import Image from "next/image";
 
 export function OptimizedImage({ src, alt }) {
   return (
@@ -377,9 +377,9 @@ export function OptimizedImage({ src, alt }) {
       width={800}
       height={600}
       quality={85}
-      loading='lazy'
-      placeholder='blur'
-      blurDataURL='data:image/svg+xml;base64,...'
+      loading="lazy"
+      placeholder="blur"
+      blurDataURL="data:image/svg+xml;base64,..."
     />
   );
 }
@@ -393,24 +393,25 @@ export function OptimizedImage({ src, alt }) {
 // next.config.js
 const securityHeaders = [
   {
-    key: 'X-DNS-Prefetch-Control',
-    value: 'on',
+    key: "X-DNS-Prefetch-Control",
+    value: "on",
   },
   {
-    key: 'Strict-Transport-Security',
-    value: 'max-age=63072000; includeSubDomains; preload',
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
   {
-    key: 'X-Content-Type-Options',
-    value: 'nosniff',
+    key: "X-Content-Type-Options",
+    value: "nosniff",
   },
   {
-    key: 'Referrer-Policy',
-    value: 'origin-when-cross-origin',
+    key: "Referrer-Policy",
+    value: "origin-when-cross-origin",
   },
   {
-    key: 'Content-Security-Policy',
-    value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel.com",
+    key: "Content-Security-Policy",
+    value:
+      "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel.com",
   },
 ];
 
@@ -418,7 +419,7 @@ module.exports = {
   async headers() {
     return [
       {
-        source: '/:path*',
+        source: "/:path*",
         headers: securityHeaders,
       },
     ];
@@ -430,16 +431,16 @@ module.exports = {
 
 ```typescript
 // middleware.ts
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
-import { verifyAuth } from '@/lib/auth';
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { verifyAuth } from "@/lib/auth";
 
 export async function middleware(request: NextRequest) {
-  const token = request.cookies.get('token');
+  const token = request.cookies.get("token");
 
-  if (request.nextUrl.pathname.startsWith('/admin')) {
+  if (request.nextUrl.pathname.startsWith("/admin")) {
     if (!token || !(await verifyAuth(token.value))) {
-      return NextResponse.redirect(new URL('/login', request.url));
+      return NextResponse.redirect(new URL("/login", request.url));
     }
   }
 
@@ -447,7 +448,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: '/admin/:path*',
+  matcher: "/admin/:path*",
 };
 ```
 
@@ -470,8 +471,8 @@ npm run build
 
 ```typescript
 // 環境変数のデバッグ
-console.log('Environment:', process.env.NODE_ENV);
-console.log('API URL:', process.env.NEXT_PUBLIC_API_URL);
+console.log("Environment:", process.env.NODE_ENV);
+console.log("API URL:", process.env.NEXT_PUBLIC_API_URL);
 ```
 
 3. **デプロイ失敗**

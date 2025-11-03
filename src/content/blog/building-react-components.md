@@ -1,10 +1,10 @@
 ---
-title: 'React コンポーネント設計：再利用可能で保守しやすいUIの構築'
-date: '2024-03-15'
-author: '鈴木一郎'
-tags: ['React', 'コンポーネント設計', 'UI/UX', 'フロントエンド']
-excerpt: '再利用可能で保守しやすいReactコンポーネントを設計するための実践的なパターンとテクニックを解説します。'
-coverImage: '/images/react-components.jpg'
+title: "React コンポーネント設計：再利用可能で保守しやすいUIの構築"
+date: "2024-03-15"
+author: "三輪恭裕"
+tags: ["React", "コンポーネント設計", "UI/UX", "フロントエンド"]
+excerpt: "再利用可能で保守しやすいReactコンポーネントを設計するための実践的なパターンとテクニックを解説します。"
+coverImage: "/images/react-components.jpg"
 published: true
 ---
 
@@ -59,19 +59,19 @@ function UserProfile({ userId }) {
 ```tsx
 // Compound Components パターン
 function Card({ children }) {
-  return <div className='card'>{children}</div>;
+  return <div className="card">{children}</div>;
 }
 
 Card.Header = function CardHeader({ children }) {
-  return <div className='card-header'>{children}</div>;
+  return <div className="card-header">{children}</div>;
 };
 
 Card.Body = function CardBody({ children }) {
-  return <div className='card-body'>{children}</div>;
+  return <div className="card-body">{children}</div>;
 };
 
 Card.Footer = function CardFooter({ children }) {
-  return <div className='card-footer'>{children}</div>;
+  return <div className="card-footer">{children}</div>;
 };
 
 // 使用例
@@ -104,7 +104,7 @@ function useDebounce<T>(value: T, delay: number): T {
 
 // 使用例
 function SearchInput() {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
   useEffect(() => {
@@ -113,7 +113,13 @@ function SearchInput() {
     }
   }, [debouncedSearchTerm]);
 
-  return <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder='Search...' />;
+  return (
+    <input
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      placeholder="Search..."
+    />
+  );
 }
 ```
 
@@ -141,7 +147,7 @@ function useFetch<T>(url: string): {
         const data = await response.json();
         setData(data);
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err as Error);
         }
       } finally {
@@ -193,9 +199,9 @@ function DataProcessor({ items }) {
 ### 2. 遅延ロード
 
 ```tsx
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense } from "react";
 
-const HeavyComponent = lazy(() => import('./HeavyComponent'));
+const HeavyComponent = lazy(() => import("./HeavyComponent"));
 
 function App() {
   return (
@@ -212,28 +218,30 @@ function App() {
 
 ```tsx
 function TemperatureCalculator() {
-  const [temperature, setTemperature] = useState('');
-  const [scale, setScale] = useState('c');
+  const [temperature, setTemperature] = useState("");
+  const [scale, setScale] = useState("c");
 
-  const celsius = scale === 'f' ? tryConvert(temperature, toCelsius) : temperature;
-  const fahrenheit = scale === 'c' ? tryConvert(temperature, toFahrenheit) : temperature;
+  const celsius =
+    scale === "f" ? tryConvert(temperature, toCelsius) : temperature;
+  const fahrenheit =
+    scale === "c" ? tryConvert(temperature, toFahrenheit) : temperature;
 
   return (
     <>
       <TemperatureInput
-        scale='c'
+        scale="c"
         temperature={celsius}
         onTemperatureChange={(temp) => {
           setTemperature(temp);
-          setScale('c');
+          setScale("c");
         }}
       />
       <TemperatureInput
-        scale='f'
+        scale="f"
         temperature={fahrenheit}
         onTemperatureChange={(temp) => {
           setTemperature(temp);
-          setScale('f');
+          setScale("f");
         }}
       />
     </>
@@ -246,24 +254,28 @@ function TemperatureCalculator() {
 ```tsx
 // テーマコンテキスト
 const ThemeContext = createContext<{
-  theme: 'light' | 'dark';
+  theme: "light" | "dark";
   toggleTheme: () => void;
 } | null>(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }, []);
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('useTheme must be used within ThemeProvider');
+    throw new Error("useTheme must be used within ThemeProvider");
   }
   return context;
 }
@@ -282,7 +294,12 @@ interface UserListProps {
   error?: Error | null;
 }
 
-export function UserList({ users, onUserClick, loading, error }: UserListProps) {
+export function UserList({
+  users,
+  onUserClick,
+  loading,
+  error,
+}: UserListProps) {
   if (loading) return <Spinner />;
   if (error) return <ErrorMessage error={error} />;
 
@@ -299,14 +316,21 @@ export function UserList({ users, onUserClick, loading, error }: UserListProps) 
 
 // Container Component
 export function UserListContainer() {
-  const { data: users, loading, error } = useFetch<User[]>('/api/users');
+  const { data: users, loading, error } = useFetch<User[]>("/api/users");
   const navigate = useNavigate();
 
   const handleUserClick = (user: User) => {
     navigate(`/users/${user.id}`);
   };
 
-  return <UserList users={users || []} onUserClick={handleUserClick} loading={loading} error={error} />;
+  return (
+    <UserList
+      users={users || []}
+      onUserClick={handleUserClick}
+      loading={loading}
+      error={error}
+    />
+  );
 }
 ```
 
@@ -318,14 +342,14 @@ function AccessibleButton({ onClick, children, ...props }) {
     <button
       onClick={onClick}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick(e);
         }
       }}
-      role='button'
+      role="button"
       tabIndex={0}
-      aria-label={props['aria-label']}
+      aria-label={props["aria-label"]}
       {...props}
     >
       {children}

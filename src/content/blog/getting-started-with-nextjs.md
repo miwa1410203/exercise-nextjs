@@ -1,10 +1,10 @@
 ---
-title: 'Next.js 14入門：App Routerで始めるモダンWeb開発'
-date: '2024-03-20'
-author: '山田太郎'
-tags: ['Next.js', 'React', 'Web開発', 'TypeScript']
-excerpt: 'Next.js 14のApp Routerを使って、モダンなWebアプリケーションを構築する方法を基礎から解説します。'
-coverImage: '/images/nextjs-cover.jpg'
+title: "Next.js 14入門：App Routerで始めるモダンWeb開発"
+date: "2024-03-20"
+author: "三輪恭裕"
+tags: ["Next.js", "React", "Web開発", "TypeScript"]
+excerpt: "Next.js 14のApp Routerを使って、モダンなWebアプリケーションを構築する方法を基礎から解説します。"
+coverImage: "/images/nextjs-cover.jpg"
 published: true
 ---
 
@@ -28,7 +28,7 @@ Next.js は、以下の機能により高速な Web サイトを実現します�
 // app/page.tsx
 export default function HomePage() {
   return (
-    <main className='container mx-auto'>
+    <main className="container mx-auto">
       <h1>Welcome to Next.js!</h1>
     </main>
   );
@@ -58,7 +58,7 @@ app/
 ```typescript
 // app/posts/page.tsx
 async function getPosts() {
-  const res = await fetch('https://api.example.com/posts');
+  const res = await fetch("https://api.example.com/posts");
   return res.json();
 }
 
@@ -87,10 +87,10 @@ Server Components により、サーバーサイドでデータフェッチを�
 ```typescript
 export async function generateMetadata({ params }) {
   return {
-    title: 'My Blog Post',
-    description: 'This is a blog post about Next.js',
+    title: "My Blog Post",
+    description: "This is a blog post about Next.js",
     openGraph: {
-      images: ['/og-image.jpg'],
+      images: ["/og-image.jpg"],
     },
   };
 }
@@ -109,9 +109,15 @@ export default function Loading() {
 
 ```typescript
 // app/error.tsx
-'use client';
+"use client";
 
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
   return (
     <div>
       <h2>Something went wrong!</h2>

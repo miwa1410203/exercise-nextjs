@@ -30,7 +30,7 @@
 
   body {
     @apply text-gray-900 bg-gray-50;
-    font-feature-settings: 'cv03', 'cv04', 'cv11';
+    font-feature-settings: "cv03", "cv04", "cv11";
   }
 
   /* フォントの最適化 */
@@ -298,11 +298,19 @@
 
   /* グラデーション */
   .gradient-primary {
-    background: linear-gradient(135deg, theme('colors.blue.600'), theme('colors.purple.600'));
+    background: linear-gradient(
+      135deg,
+      theme("colors.blue.600"),
+      theme("colors.purple.600")
+    );
   }
 
   .gradient-accent {
-    background: linear-gradient(135deg, theme('colors.emerald.500'), theme('colors.teal.600'));
+    background: linear-gradient(
+      135deg,
+      theme("colors.emerald.500"),
+      theme("colors.teal.600")
+    );
   }
 
   /* アニメーション */
@@ -418,4 +426,92 @@
   .card {
     @apply border-2 border-gray-900;
   }
+}
+
+/* ========================================
+   シンタックスハイライト
+======================================== */
+@import "highlight.js/styles/github-dark.css";
+
+/* コードブロックのカスタムスタイル */
+.hljs {
+  @apply !bg-gray-900 !text-gray-100 rounded-lg p-4 overflow-x-auto;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  @apply !text-blue-400;
+}
+
+.hljs-string,
+.hljs-title {
+  @apply !text-green-400;
+}
+
+.hljs-comment {
+  @apply !text-gray-500;
+}
+
+.hljs-number {
+  @apply !text-orange-400;
+}
+
+.hljs-variable,
+.hljs-name {
+  @apply !text-red-400;
+}
+
+/* インラインコード */
+code:not(.hljs) {
+  @apply bg-gray-100 text-pink-600 px-1 py-0.5 rounded text-sm;
+}
+
+/* プロパティのスタイリング改善 */
+pre {
+  @apply my-6 rounded-lg overflow-hidden;
+}
+
+pre code {
+  @apply !bg-transparent !p-0;
+}
+
+/* ========================================
+   ユーティリティクラス
+======================================== */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* レスポンシブなグリッドレイアウト */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* カードのホバーエフェクト */
+.blog-card {
+  transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-2px);
+}
+
+/* プロースタイルの改善 */
+.prose img {
+  margin: 2rem auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
